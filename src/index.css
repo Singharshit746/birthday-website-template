@@ -1,0 +1,125 @@
+@import 'tailwindcss';
+
+:root {
+  --app-height: 100dvh;
+}
+
+@theme {
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-body: 'Quicksand', system-ui, sans-serif;
+  --color-lavender: #e9d5ff;
+  --color-lavender-deep: #c4b5fd;
+  --color-blush: #fce7f3;
+  --color-blush-deep: #f9a8d4;
+  --color-cream: #fffbeb;
+  --color-baby-blue: #dbeafe;
+  --color-mist: #f5f3ff;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply m-0 overflow-x-hidden antialiased;
+    min-height: var(--app-height);
+    font-family: var(--font-body);
+    -webkit-tap-highlight-color: transparent;
+    overscroll-behavior-y: none;
+    background: linear-gradient(165deg, #faf5ff 0%, #fce7f3 35%, #fffbeb 65%, #dbeafe 100%);
+    background-attachment: scroll;
+    color: #4c1d5c;
+  }
+
+  /* Fixed layers respect Dynamic Island / home indicator */
+  #root {
+    min-height: var(--app-height);
+    padding-left: env(safe-area-inset-left, 0px);
+    padding-right: env(safe-area-inset-right, 0px);
+  }
+
+  button,
+  a,
+  [role='button'] {
+    touch-action: manipulation;
+  }
+
+  ::selection {
+    background: rgba(244, 114, 182, 0.35);
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  .glass {
+    @apply rounded-3xl border border-white/40 bg-white/40 shadow-xl backdrop-blur-xl;
+    -webkit-backdrop-filter: blur(20px);
+  }
+
+  .min-h-app {
+    min-height: var(--app-height);
+  }
+
+  .safe-top {
+    padding-top: max(0.75rem, env(safe-area-inset-top, 0px));
+  }
+
+  .safe-bottom {
+    padding-bottom: max(1rem, env(safe-area-inset-bottom, 0px));
+  }
+
+  .safe-x {
+    padding-left: max(1rem, env(safe-area-inset-left, 0px));
+    padding-right: max(1rem, env(safe-area-inset-right, 0px));
+  }
+
+  .touch-target {
+    min-height: 48px;
+    min-width: 48px;
+    touch-action: manipulation;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+
+  .fixed-safe-top-right {
+    position: fixed;
+    top: max(0.75rem, env(safe-area-inset-top, 0px));
+    right: max(1rem, env(safe-area-inset-right, 0px));
+  }
+
+  .text-gradient {
+    @apply bg-gradient-to-r from-purple-600 via-pink-500 to-rose-400 bg-clip-text text-transparent;
+  }
+
+  .section-padding {
+    @apply px-4 py-16 sm:px-6 sm:py-28 lg:px-8;
+    padding-left: max(1rem, env(safe-area-inset-left, 0px));
+    padding-right: max(1rem, env(safe-area-inset-right, 0px));
+  }
+
+  @media (max-width: 480px) {
+    .section-padding {
+      @apply py-14;
+    }
+  }
+}
+
+/* iOS Safari: slightly stronger glass (blur is expensive on older GPUs) */
+@supports (-webkit-touch-callout: none) {
+  .glass {
+    background: rgba(255, 255, 255, 0.52);
+  }
+}
+
+/* Custom cursor — hidden on touch devices via JS */
+@media (pointer: fine) {
+  body.custom-cursor,
+  body.custom-cursor * {
+    cursor: none !important;
+  }
+}
